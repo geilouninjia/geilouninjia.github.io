@@ -3,487 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Guangyin Zhang | Optical Engineering</title>
-
   <style>
-    :root {
-      --bg-color: #ffffff;
-      --text-color: #222222;
-      --secondary-text: #555555;
-      --header-bg: #f7f7f7;
-      --card-bg: #f8f8f8;
-      --nav-bg: rgba(255, 255, 255, 0.95);
-      --border-color: #dddddd;
-      --accent-color: #0077cc;
-      --button-hover: #eeeeee;
-    }
-
-    body.dark-mode {
-      --bg-color: #0f1111;
-      --text-color: #eeeeee;
-      --secondary-text: #aaaaaa;
-      --header-bg: #131616;
-      --card-bg: #181b1b;
-      --nav-bg: rgba(15, 17, 17, 0.95);
-      --border-color: #333838;
-      --accent-color: #69cfc1;
-      --button-hover: #1f2424;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      margin: 0;
-      color: var(--text-color);
-      background: var(--bg-color);
-      line-height: 1.7;
-
-      transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
-    }
-
-    header {
-      background: var(--header-bg);
-      padding: 70px 20px;
-      text-align: center;
-      border-bottom: 1px solid var(--border-color);
-
-      transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease;
-    }
-
-    header h1 {
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
-
-    header p {
-      font-size: 18px;
-      color: var(--secondary-text);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-
-      padding: 12px 20px;
-      border-bottom: 1px solid var(--border-color);
-
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-
-      background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-
-      transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease;
-    }
-
-    nav a {
-      margin: 0 10px;
-      padding: 8px 4px;
-
-      text-decoration: none;
-      color: var(--text-color);
-      font-weight: 500;
-
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent-color);
-    }
-
-    #theme-toggle {
-      margin-left: 14px;
-
-      width: 42px;
-      height: 42px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-
-      background: transparent;
-      color: var(--text-color);
-
-      font-size: 19px;
-      cursor: pointer;
-
-      transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    #theme-toggle:hover {
-      background: var(--button-hover);
-      transform: translateY(-1px);
-    }
-
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
-    }
-
-    section {
-      margin-bottom: 60px;
-      scroll-margin-top: 90px;
-    }
-
-    h2 {
-      border-bottom: 2px solid var(--text-color);
-      padding-bottom: 8px;
-
-      transition: border-color 0.3s ease;
-    }
-
-    .publication {
-      margin-bottom: 20px;
-    }
-
-    .project {
-      padding: 20px;
-      background: var(--card-bg);
-      margin-bottom: 20px;
-      border-radius: 8px;
-
-      transition: background-color 0.3s ease;
-    }
-
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: var(--secondary-text);
-      border-top: 1px solid var(--border-color);
-
-      transition:
-        color 0.3s ease,
-        border-color 0.3s ease;
-    }
-
-    @media (max-width: 700px) {
-      header {
-        padding: 50px 20px;
-      }
-
-      header h1 {
-        font-size: 34px;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        gap: 2px;
-      }
-
-      nav a {
-        margin: 0 6px;
-        font-size: 14px;
-      }
-
-      #theme-toggle {
-        margin-left: 6px;
-        width: 38px;
-        height: 38px;
-      }
-
-      .container {
-        padding: 30px 18px;
-      }
-    }
+    :root { --bg-color:#fff; --text-color:#222; --secondary-text:#555; --header-bg:#f7f7f7; --card-bg:#f8f8f8; --nav-bg:rgba(255,255,255,.95); --border-color:#ddd; --accent-color:#0077cc; --button-hover:#eee; }
+    body.dark-mode { --bg-color:#0f1111; --text-color:#eee; --secondary-text:#aaa; --header-bg:#131616; --card-bg:#181b1b; --nav-bg:rgba(15,17,17,.95); --border-color:#333838; --accent-color:#69cfc1; --button-hover:#1f2424; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Arial,Helvetica,sans-serif; margin:0; color:var(--text-color); background:var(--bg-color); line-height:1.7; transition:background-color .3s ease,color .3s ease; }
+    header { background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); }
+    header h1 { font-size:42px; margin:0 0 10px; }
+    header p { font-size:18px; color:var(--secondary-text); }
+    nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:1000; background:var(--nav-bg); backdrop-filter:blur(10px); }
+    nav a { margin:0 10px; padding:8px 4px; text-decoration:none; color:var(--text-color); font-weight:500; }
+    nav a:hover,a:hover { color:var(--accent-color); text-decoration:underline; }
+    #theme-toggle { margin-left:14px; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-color); border-radius:10px; background:transparent; color:var(--text-color); font-size:19px; cursor:pointer; }
+    #theme-toggle:hover { background:var(--button-hover); transform:translateY(-1px); }
+    .container { max-width:900px; margin:auto; padding:40px 20px; }
+    section { margin-bottom:60px; scroll-margin-top:90px; }
+    h2 { border-bottom:2px solid var(--text-color); padding-bottom:8px; }
+    .project { padding:20px; background:var(--card-bg); margin-bottom:20px; border-radius:8px; }
+    .publication-list { list-style:none; padding:0; margin:18px 0; }
+    .publication-toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 26px; }
+    .filter-button { padding:7px 13px; border:1px solid var(--border-color); border-radius:999px; background:transparent; color:var(--secondary-text); cursor:pointer; font:inherit; font-size:14px; }
+    .filter-button.active, .filter-button:hover { color:#0f1111; background:var(--accent-color); border-color:var(--accent-color); }
+    .publication-year { margin:32px 0 8px; color:var(--secondary-text); font-size:14px; font-weight:700; letter-spacing:.08em; }
+    .publication-type { display:inline-block; min-width:58px; margin:0 14px 0 0; padding:5px 6px; border-radius:5px; background:#123f3b; color:#73dfd1; font-size:10px; line-height:1.1; font-weight:700; letter-spacing:.04em; text-align:center; vertical-align:top; }
+    .publication-content { display:inline-block; width:calc(100% - 78px); }
+    .empty-filter { color:var(--secondary-text); padding:26px 0; }
+    .publication[data-type="conference"] .publication-type { background:#473818; color:#f3c56b; }
+    .publication { padding:18px 0; border-bottom:1px solid var(--border-color); }
+    .publication:last-child { border-bottom:0; }
+    .publication-title { display:block; font-weight:700; color:var(--text-color); }
+    .publication-title:hover { color:var(--accent-color); }
+    .publication-meta { margin:5px 0 0; color:var(--secondary-text); font-size:15px; }
+    .publication-links { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .scholar-link { display:inline-block; padding:8px 13px; border:1px solid var(--border-color); border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; }
+    footer { text-align:center; padding:30px; color:var(--secondary-text); border-top:1px solid var(--border-color); }
+    @media (max-width:700px) { header{padding:50px 20px;} header h1{font-size:34px;} nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} }
   </style>
 </head>
-
-
-<body>
-
+<body class="dark-mode">
 <header>
   <h1>Guangyin Zhang</h1>
-
-  <p>
-    Ph.D. Student in Electrical and Computer Engineering
-    <br>
-    University of Pittsburgh
-  </p>
-
-  <p>
-    Photoacoustic Spectroscopy · Optical Fiber Sensors ·
-    Trace Gas Sensing · TDLAS
-  </p>
+  <p>Ph.D. Student in Electrical and Computer Engineering<br>University of Pittsburgh</p>
+  <p>Photoacoustic Spectroscopy · Optical Fiber Sensors · Trace Gas Sensing · TDLAS</p>
 </header>
-
-
 <nav>
-  <a href="#about">About</a>
-  <a href="#research">Research</a>
-  <a href="#publications">Publications</a>
-  <a href="#news">News</a>
-  <a href="#contact">Contact</a>
-
-  <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-    ☀
-  </button>
+  <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#contact">Contact</a>
+  <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">☀</button>
 </nav>
-
-
 <div class="container">
-
-<section id="about">
-
-  <h2>About Me</h2>
-
-  <p>
-    I am a Ph.D. student in Electrical and Computer Engineering
-    at the University of Pittsburgh.
-    My research focuses on optical sensing technologies,
-    including photoacoustic spectroscopy,
-    fiber-optic sensors, and trace gas detection.
-  </p>
-
-  <p>
-    My current research interests include simultaneous multi-gas
-    detection, resonant photoacoustic spectroscopy,
-    fiber Bragg grating sensing, and high-temperature
-    fiber-optic sensor interrogation.
-  </p>
-
-</section>
-
-
-<section id="research">
-
-  <h2>Research</h2>
-
-  <div class="project">
-
-    <h3>Hybrid Photoacoustic Sensing of Methane and Hydrogen</h3>
-
-    <p>
-      Development of a hybrid photoacoustic sensing platform
-      for simultaneous methane and hydrogen detection using
-      optical absorption and acoustic resonance frequency tracking.
-    </p>
-
-  </div>
-
-
-  <div class="project">
-
-    <h3>Resonant Photoacoustic Spectroscopy</h3>
-
-    <p>
-      Development of high-sensitivity resonant photoacoustic cells
-      and multi-pass optical configurations for trace gas sensing.
-    </p>
-
-  </div>
-
-
-  <div class="project">
-
-    <h3>Fiber Bragg Grating Sensor Interrogation</h3>
-
-    <p>
-      Development of high-resolution and high-speed interrogation
-      methods for large-scale FBG sensor arrays,
-      including high-temperature sensing applications.
-    </p>
-
-  </div>
-
-</section>
-
-
-<section id="publications">
-
-  <h2>Selected Publications</h2>
-
-  <div class="publication">
-
-    <strong>
-      Hybrid Photoacoustic Approach for Simultaneous Methane
-      and Hydrogen Detection via Optical Absorption
-      and Acoustic Frequency Tracking
-    </strong>
-
-    <br>
-
-    Guangyin Zhang et al.
-
-    <br>
-
-    <em>Analytical Chemistry</em>
-
-  </div>
-
-
-  <div class="publication">
-
-    <strong>
-      High-Sensitivity Photoacoustic Spectroscopy
-      for Trace Gas Detection
-    </strong>
-
-    <br>
-
-    Guangyin Zhang et al.
-
-  </div>
-
-  <p>
-    More publications will be added soon.
-  </p>
-
-</section>
-
-
-<section id="news">
-
-  <h2>News</h2>
-
-  <p>
-    <strong>2026</strong> —
-    Our work on simultaneous methane and hydrogen detection
-    was accepted by <em>Analytical Chemistry</em>.
-  </p>
-
-  <p>
-    <strong>2025</strong> —
-    Presented research at CLEO 2025.
-  </p>
-
-</section>
-
-
-<section id="contact">
-
-  <h2>Contact</h2>
-
-  <p>
-    Guangyin Zhang
-  </p>
-
-  <p>
-    Department of Electrical and Computer Engineering
-    <br>
-    University of Pittsburgh
-  </p>
-
-  <p>
-    Email:
-    <a href="mailto:zgyin7312@gmail.com">
-      zgyin7312@gmail.com
-    </a>
-  </p>
-
-  <p>
-    <a
-      href="https://scholar.google.com/citations?hl=en&user=7sUTT1sAAAAJ"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Google Scholar
-    </a>
-    |
-
-    <a
-      href="https://www.linkedin.com/in/guangyin-zhang-1997a2289/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      LinkedIn
-    </a>
-    |
-
-    <a
-      href="https://github.com/geilouninjia"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GitHub
-    </a>
-  </p>
-
-</section>
-
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am a Ph.D. student in Electrical and Computer Engineering at the University of Pittsburgh. My research focuses on optical sensing technologies, including photoacoustic spectroscopy, fiber-optic sensors, and trace gas detection.</p>
+    <p>My current research interests include simultaneous multi-gas detection, resonant photoacoustic spectroscopy, fiber Bragg grating sensing, and high-temperature fiber-optic sensor interrogation.</p>
+  </section>
+  <section id="research">
+    <h2>Research</h2>
+    <div class="project"><h3>Hybrid Photoacoustic Sensing of Methane and Hydrogen</h3><p>Development of a hybrid photoacoustic sensing platform for simultaneous methane and hydrogen detection using optical absorption and acoustic resonance frequency tracking.</p></div>
+    <div class="project"><h3>Resonant Photoacoustic Spectroscopy</h3><p>Development of high-sensitivity resonant photoacoustic cells and multi-pass optical configurations for trace gas sensing.</p></div>
+    <div class="project"><h3>Fiber Bragg Grating Sensor Interrogation</h3><p>Development of high-resolution and high-speed interrogation methods for large-scale FBG sensor arrays, including high-temperature sensing applications.</p></div>
+  </section>
+  <section id="publications">
+    <div class="publication-links"><h2>Selected Publications</h2><a class="scholar-link" href="https://scholar.google.com/citations?user=7sUTT1sAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View all on Google Scholar ↗</a></div>
+    <p>Publication information is sourced from my Google Scholar profile.</p>
+    <div class="publication-toolbar" role="group" aria-label="Filter publications">
+      <button class="filter-button active" data-filter="all">All</button>
+      <button class="filter-button" data-filter="journal">Journal</button>
+      <button class="filter-button" data-filter="conference">Conference</button>
+    </div>
+    <p id="empty-filter" class="empty-filter" hidden>No conference papers are listed in this selection yet.</p>
+    <ol class="publication-list">
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:L8Ckcad2t8MC" target="_blank" rel="noopener noreferrer">Multi-pass absorption enhanced photoacoustic system for humidity-independent atmospheric CO detection</a><p class="publication-meta">H. Qi, X. Zhao, C. Li, Z. Zhang, G. Zhang, K. Chen · <em>Sensors and Actuators B: Chemical</em>, 139857, 2026</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:ULOm3_A8WrAC" target="_blank" rel="noopener noreferrer">Cost-effective FBG demodulation for high-temperature and dynamic strain via modified Levenberg-Marquardt</a><p class="publication-meta">G. Zhang, K. Zhao, H. Wen, Q. Wang, Z. Wu, S. Zhong, G. Ma, E. Venediktov, et al. · <em>IEEE Sensors Journal</em> 25 (10), 17011–17017, 2025</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:3fE2CSJIrl8C" target="_blank" rel="noopener noreferrer">All-optical photoacoustic spectroscopy-based dual-component greenhouse gas analyzer</a><p class="publication-meta">M. Guo, M. Zhou, B. Yang, X. Zhao, C. Li, Q. Yu, G. Zhang, Z. Fang, K. Chen · <em>Analytical Chemistry</em> 96 (37), 14819–14825, 2024</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:8k81kl-MbHgC" target="_blank" rel="noopener noreferrer">Ultra-high-resolution phase demodulation based miniature fiber-optic accelerometer at low and medium frequencies</a><p class="publication-meta">J. Huang, Y. Zhang, M. Guo, G. Zhang, X. Zhao, C. Li, K. Chen · <em>Optics &amp; Laser Technology</em> 175, 110753, 2024</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:5nxA0vEk-isC" target="_blank" rel="noopener noreferrer">High-precision photoacoustic nitrogen dioxide gas analyzer for fast dynamic measurement</a><p class="publication-meta">H. Qi, G. Zhang, L. Xu, L. Yang, Z. Wang, Y. Xu, K. Chen · <em>Analytical Chemistry</em> 96 (3), 1354–1361, 2024</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:0EnyYjriUFMC" target="_blank" rel="noopener noreferrer">Multi-pass differential photoacoustic sensor for real-time measurement of SF6 decomposition component H2S at the ppb level</a><p class="publication-meta">X. Zhao, M. Guo, D. Cui, C. Li, H. Qi, K. Chen, F. Ma, J. Huang, G. Zhang, et al. · <em>Analytical Chemistry</em> 95 (21), 8214–8222, 2023</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:roLk4NBRz8UC" target="_blank" rel="noopener noreferrer">Detection of SF6 gas decomposition component H2S based on fiber-optic photoacoustic sensing</a><p class="publication-meta">K. Chen, N. Wang, M. Guo, X. Zhao, H. Qi, C. Li, G. Zhang, L. Xu · <em>Sensors and Actuators B: Chemical</em> 378, 133174, 2023</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener noreferrer">Miniaturized nonresonant photoacoustic gas analyzer for CO2 detection</a><p class="publication-meta">G. Zhang, M. Guo, X. Zhao, D. Cui, L. Xu, N. Wang, R. Ni, H. Qi, J. Zhao, et al. · <em>Microwave and Optical Technology Letters</em> 65 (6), 1829–1837, 2023</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener noreferrer">Ultra-high sensitive photoacoustic gas detector based on differential multi-pass cell</a><p class="publication-meta">X. Zhao, K. Chen, D. Cui, M. Guo, C. Li, H. Qi, G. Zhang, Z. Gong, Z. Zhou, et al. · <em>Sensors and Actuators B: Chemical</em> 368, 132124, 2022</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener noreferrer">Miniaturized anti-interference cantilever-enhanced fiber-optic photoacoustic methane sensor</a><p class="publication-meta">M. Guo, K. Chen, B. Yang, G. Zhang, X. Zhao, C. Li · <em>Sensors and Actuators B: Chemical</em> 370, 132446, 2022</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:LkGwnXOMwfcC" target="_blank" rel="noopener noreferrer">Low-frequency optical fiber Fabry-Perot acoustic sensor based on all-phase cross-correlation demodulation</a><p class="publication-meta">G. Zhang, Z. Xiong, M. Guo, K. Chen, X. Zhao, L. Xu, N. Wang, R. Ni, Z. Gong, et al. · <em>Journal of Lightwave Technology</em> 40 (22), 7431–7438, 2022</p></div></li>
+      <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7sUTT1sAAAAJ&citation_for_view=7sUTT1sAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener noreferrer">Miniature 3D-printed resonant photoacoustic cell for flowing gas detection</a><p class="publication-meta">G. Zhang, K. Chen, M. Guo, C. Li, L. Xu, N. Wang, X. Zhao · <em>Sensors and Actuators A: Physical</em> 341, 113594, 2022</p></div></li>
+    </ol>
+  </section>
+  <section id="news"><h2>News</h2><p><strong>2026</strong> — Our work on simultaneous methane and hydrogen detection was accepted by <em>Analytical Chemistry</em>.</p><p><strong>2025</strong> — Presented research at CLEO 2025.</p></section>
+  <section id="contact"><h2>Contact</h2><p>Guangyin Zhang</p><p>Department of Electrical and Computer Engineering<br>University of Pittsburgh</p><p>Email: <a href="mailto:zgyin7312@gmail.com">zgyin7312@gmail.com</a></p><p><a href="https://scholar.google.com/citations?hl=en&user=7sUTT1sAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> | <a href="https://www.linkedin.com/in/guangyin-zhang-1997a2289/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="https://github.com/geilouninjia" target="_blank" rel="noopener noreferrer">GitHub</a></p></section>
 </div>
-
-
-<footer>
-  © 2026 Guangyin Zhang
-</footer>
-
-
+<footer>© 2026 Guangyin Zhang</footer>
 <script>
-  const themeToggle = document.getElementById("theme-toggle");
-
-  const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-  } else if (savedTheme === "light") {
-    document.body.classList.remove("dark-mode");
-  } else {
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-
-    if (prefersDark) {
-      document.body.classList.add("dark-mode");
+  const themeToggle = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') document.body.classList.remove('dark-mode');
+  function updateThemeIcon() { const dark = document.body.classList.contains('dark-mode'); themeToggle.textContent = dark ? '☾' : '☀'; themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); themeToggle.title = themeToggle.getAttribute('aria-label'); }
+  const publications = [...document.querySelectorAll('.publication')];
+  const list = document.querySelector('.publication-list');
+  let previousYear = '';
+  publications.forEach((publication) => {
+    const year = publication.querySelector('.publication-meta').textContent.match(/20\d{2}/)?.[0] || '';
+    if (year && year !== previousYear) {
+      const heading = document.createElement('li');
+      heading.className = 'publication-year';
+      heading.dataset.year = year;
+      heading.textContent = year;
+      list.insertBefore(heading, publication);
+      previousYear = year;
     }
-  }
-
-  function updateThemeIcon() {
-    if (document.body.classList.contains("dark-mode")) {
-      themeToggle.textContent = "☾";
-      themeToggle.setAttribute("aria-label", "Switch to light mode");
-      themeToggle.setAttribute("title", "Switch to light mode");
-    } else {
-      themeToggle.textContent = "☀";
-      themeToggle.setAttribute("aria-label", "Switch to dark mode");
-      themeToggle.setAttribute("title", "Switch to dark mode");
-    }
-  }
-
-  updateThemeIcon();
-
-  themeToggle.addEventListener("click", function () {
-
-    document.body.classList.toggle("dark-mode");
-
-    if (document.body.classList.contains("dark-mode")) {
-      localStorage.setItem("theme", "dark");
-    } else {
-      localStorage.setItem("theme", "light");
-    }
-
-    updateThemeIcon();
   });
+  document.querySelectorAll('.filter-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      document.querySelectorAll('.filter-button').forEach((item) => item.classList.toggle('active', item === button));
+      publications.forEach((publication) => publication.hidden = filter !== 'all' && publication.dataset.type !== filter);
+      document.querySelectorAll('.publication-year').forEach((heading) => {
+        const following = [...heading.parentElement.children].slice([...heading.parentElement.children].indexOf(heading) + 1);
+        heading.hidden = !following.some((item) => item.classList?.contains('publication') && !item.hidden);
+      });
+      document.getElementById('empty-filter').hidden = filter !== 'conference';
+    });
+  });
+  updateThemeIcon();
+  themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark-mode'); localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); updateThemeIcon(); });
 </script>
-
-
 </body>
 </html>
