@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guangyin Zhang | Optical Engineering</title>
   <style>
-    :root { --bg-color:#fff; --text-color:#222; --secondary-text:#555; --header-bg:#f7f7f7; --card-bg:#f8f8f8; --nav-bg:rgba(255,255,255,.95); --border-color:#ddd; --accent-color:#0077cc; --button-hover:#eee; }
-    body.dark-mode { --bg-color:#0f1111; --text-color:#eee; --secondary-text:#aaa; --header-bg:#131616; --card-bg:#181b1b; --nav-bg:rgba(15,17,17,.95); --border-color:#333838; --accent-color:#69cfc1; --button-hover:#1f2424; }
+    :root { --bg-color:#f4f8fa; --text-color:#132229; --secondary-text:#52646d; --header-bg:rgba(246,250,251,.82); --card-bg:rgba(255,255,255,.78); --nav-bg:rgba(246,250,251,.86); --border-color:rgba(42,82,96,.20); --accent-color:#007d84; --button-hover:#e6f0f2; --grid-color:rgba(0,110,125,.075); --glow-a:rgba(55,168,179,.17); --glow-b:rgba(75,121,213,.13); }
+    body.dark-mode { --bg-color:#081216; --text-color:#eef8f8; --secondary-text:#a9c0c2; --header-bg:rgba(10,25,30,.78); --card-bg:rgba(13,31,36,.76); --nav-bg:rgba(8,18,22,.86); --border-color:rgba(145,208,207,.19); --accent-color:#6fddd0; --button-hover:#173239; --grid-color:rgba(117,218,209,.065); --glow-a:rgba(42,153,155,.20); --glow-b:rgba(57,97,180,.15); }
     html { scroll-behavior:smooth; }
-    body { font-family:Arial,Helvetica,sans-serif; margin:0; color:var(--text-color); background:var(--bg-color); line-height:1.7; transition:background-color .3s ease,color .3s ease; }
-    header { background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); }
+    body { font-family:Arial,Helvetica,sans-serif; margin:0; color:var(--text-color); background:radial-gradient(circle at 8% 2%,var(--glow-a),transparent 27rem),radial-gradient(circle at 91% 24%,var(--glow-b),transparent 29rem),linear-gradient(90deg,var(--grid-color) 1px,transparent 1px),linear-gradient(var(--grid-color) 1px,transparent 1px),var(--bg-color); background-size:auto,auto,42px 42px,42px 42px,auto; background-attachment:fixed; line-height:1.7; transition:background-color .3s ease,color .3s ease; }
+    header { background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); backdrop-filter:blur(12px); }
     header h1 { font-size:42px; margin:0 0 10px; }
     header p { font-size:18px; color:var(--secondary-text); }
     nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:1000; background:var(--nav-bg); backdrop-filter:blur(10px); }
@@ -44,8 +44,25 @@
     .publication-meta { margin:5px 0 0; color:var(--secondary-text); font-size:15px; }
     .publication-links { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
     .scholar-link { display:inline-block; padding:8px 13px; border:1px solid var(--border-color); border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; }
+    .gallery-intro { max-width:690px; color:var(--secondary-text); }
+    .gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .gallery-card { overflow:hidden; border:1px solid var(--border-color); border-radius:14px; background:var(--card-bg); box-shadow:0 12px 28px rgba(2,19,25,.08); }
+    .gallery-card-header { padding:18px 18px 9px; }
+    .gallery-card h3 { margin:0 0 5px; font-size:17px; line-height:1.35; }
+    .gallery-card p { margin:0; color:var(--secondary-text); font-size:13px; line-height:1.55; }
+    .gallery-tags { display:flex; flex-wrap:wrap; gap:6px; padding:0 18px 14px; }
+    .gallery-tag { padding:3px 8px; border:1px solid var(--border-color); border-radius:99px; color:var(--accent-color); font-size:11px; font-weight:700; letter-spacing:.03em; }
+    .gallery-images { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border-color); }
+    .gallery-images.two { grid-template-columns:repeat(2,1fr); }
+    .gallery-images button { min-width:0; padding:0; border:0; overflow:hidden; background:#0e2026; cursor:zoom-in; }
+    .gallery-images img { display:block; width:100%; height:135px; object-fit:cover; transition:transform .35s ease,opacity .35s ease; }
+    .gallery-images button:hover img { transform:scale(1.06); opacity:.84; }
+    .lightbox { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:28px; background:rgba(2,12,16,.85); }
+    .lightbox[hidden] { display:none; }
+    .lightbox img { max-width:min(1100px,92vw); max-height:82vh; border-radius:8px; box-shadow:0 20px 60px #000; background:#fff; }
+    .lightbox button { position:absolute; top:16px; right:20px; border:0; background:transparent; color:#fff; font-size:34px; cursor:pointer; }
     footer { text-align:center; padding:30px; color:var(--secondary-text); border-top:1px solid var(--border-color); }
-    @media (max-width:700px) { header{padding:50px 20px;} header h1{font-size:34px;} nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} }
+    @media (max-width:700px) { header{padding:50px 20px;} header h1{font-size:34px;} nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} .gallery-grid{grid-template-columns:1fr;} .gallery-images img{height:120px;} }
   </style>
 </head>
 <body class="dark-mode">
@@ -55,7 +72,7 @@
   <p>Photoacoustic Spectroscopy · Optical Fiber Sensors · Trace Gas Sensing · Demodulation Algorithm</p>
 </header>
 <nav>
-  <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#gallery">Gallery</a><a href="#news">News</a><a href="#contact">Contact</a>
   <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">☀</button>
 </nav>
 <div class="container">
@@ -126,6 +143,42 @@
 <li class="publication" data-type="journal"><span class="publication-type">JOURNAL</span><div class="publication-content"><a class="publication-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=7sUTT1sAAAAJ&amp;cstart=20&amp;pagesize=80&amp;citation_for_view=7sUTT1sAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener">Detection Technology of H2S and CO2 Based on Fiber Amplifier Enhanced Photoacoustic Spectroscopy</a><p class="publication-meta">M Fengxiang, T Yu, C Ke, Z Bo, L Chenxi, Z Guangyin, G Min, Y Beilei, ... · <em>Acta Optica Sinica 41 (7), 0703002</em>, 2021</p></div></li>
 </ol>
   </section>
+  <section id="gallery">
+    <h2>Research Gallery</h2>
+    <p class="gallery-intro">A visual record of the sensing systems, optical paths, and instrumentation behind selected publications. Select any figure to view it in detail.</p>
+    <div class="gallery-grid">
+      <article class="gallery-card">
+        <div class="gallery-card-header"><h3>Hybrid CH₄ &amp; H₂ Photoacoustic Detection</h3><p>Optical absorption and acoustic-frequency tracking for simultaneous gas sensing.</p></div>
+        <div class="gallery-tags"><span class="gallery-tag">2026</span><span class="gallery-tag">PHOTOACOUSTICS</span><span class="gallery-tag">MULTI-GAS</span></div>
+        <div class="gallery-images"><button aria-label="View multipass optical configuration"><img src="assets/gallery/2026-methane-hydrogen-multipass.png" alt="Multipass optical configuration for methane and hydrogen detection" loading="lazy"></button><button aria-label="View acoustic frequency tracking"><img src="assets/gallery/2026-methane-hydrogen-frequency.png" alt="Acoustic frequency tracking result" loading="lazy"></button><button aria-label="View methane and hydrogen sensing system"><img src="assets/gallery/2026-methane-hydrogen-system.png" alt="Hybrid methane and hydrogen photoacoustic sensing system" loading="lazy"></button></div>
+      </article>
+      <article class="gallery-card">
+        <div class="gallery-card-header"><h3>Type-II FBG Array Instrumentation</h3><p>High-temperature interrogation, packaging, and system integration for radiation-hardened FBG arrays.</p></div>
+        <div class="gallery-tags"><span class="gallery-tag">2026</span><span class="gallery-tag">FIBER BRAGG GRATING</span><span class="gallery-tag">HIGH TEMPERATURE</span></div>
+        <div class="gallery-images"><button aria-label="View FBG instrument front"><img src="assets/gallery/2026-fbg-instrument-front.png" alt="Front view of FBG interrogation instrument" loading="lazy"></button><button aria-label="View FBG instrument package"><img src="assets/gallery/2026-fbg-instrument-package.png" alt="FBG instrument packaged components" loading="lazy"></button><button aria-label="View FBG interrogation system"><img src="assets/gallery/2026-fbg-instrument-system.png" alt="Type-II FBG interrogation system" loading="lazy"></button></div>
+      </article>
+      <article class="gallery-card">
+        <div class="gallery-card-header"><h3>Computational FBG Demodulation</h3><p>Modified Levenberg–Marquardt method for dynamic strain and high-temperature measurements.</p></div>
+        <div class="gallery-tags"><span class="gallery-tag">2025</span><span class="gallery-tag">DEMODULATION</span><span class="gallery-tag">DYNAMIC STRAIN</span></div>
+        <div class="gallery-images two"><button aria-label="View FBG demodulation system"><img src="assets/gallery/2025-fbg-demodulation-system.png" alt="FBG algorithm and experimental system" loading="lazy"></button></div>
+      </article>
+      <article class="gallery-card">
+        <div class="gallery-card-header"><h3>Nonresonant CO₂ Photoacoustic Analyzer</h3><p>Miniaturized analyzer with multipass enhancement and integrated gas-detection architecture.</p></div>
+        <div class="gallery-tags"><span class="gallery-tag">2023</span><span class="gallery-tag">CO₂</span><span class="gallery-tag">MINIATURIZATION</span></div>
+        <div class="gallery-images"><button aria-label="View carbon dioxide detection result"><img src="assets/gallery/2023-co2-detection.png" alt="CO2 photoacoustic detection result" loading="lazy"></button><button aria-label="View CO2 multipass cell"><img src="assets/gallery/2023-co2-multipass.png" alt="CO2 multipass optical configuration" loading="lazy"></button><button aria-label="View CO2 analyzer system"><img src="assets/gallery/2023-co2-system.png" alt="Miniaturized nonresonant CO2 analyzer system" loading="lazy"></button></div>
+      </article>
+      <article class="gallery-card">
+        <div class="gallery-card-header"><h3>3D-Printed Resonant Photoacoustic Cell</h3><p>Compact cell design and flowing-gas detection platform fabricated by 3D printing.</p></div>
+        <div class="gallery-tags"><span class="gallery-tag">2022</span><span class="gallery-tag">3D PRINTING</span><span class="gallery-tag">RESONANT CELL</span></div>
+        <div class="gallery-images two"><button aria-label="View 3D printed cell design"><img src="assets/gallery/2022-3d-photoacoustic-cell-design.png" alt="3D printed resonant photoacoustic cell design" loading="lazy"></button><button aria-label="View 3D printed cell system"><img src="assets/gallery/2022-3d-photoacoustic-cell-system.png" alt="Flowing gas detection system with 3D printed resonant cell" loading="lazy"></button></div>
+      </article>
+      <article class="gallery-card">
+        <div class="gallery-card-header"><h3>Fiber Fabry–Pérot Acoustic Sensor</h3><p>Low-frequency acoustic sensing using all-phase cross-correlation demodulation.</p></div>
+        <div class="gallery-tags"><span class="gallery-tag">2022</span><span class="gallery-tag">FIBER FABRY–PÉROT</span><span class="gallery-tag">ACOUSTICS</span></div>
+        <div class="gallery-images two"><button aria-label="View optical path"><img src="assets/gallery/2022-fiber-fp-optical-path.png" alt="Fiber Fabry-Perot acoustic sensor optical path" loading="lazy"></button><button aria-label="View cross-correlation system"><img src="assets/gallery/2022-fiber-fp-system.png" alt="Fiber Fabry-Perot acoustic sensor system" loading="lazy"></button></div>
+      </article>
+    </div>
+  </section>
   <section id="news">
   <h2>News</h2>
   <p><strong>November 9, 2026</strong> — Successfully passed my Ph.D. proposal defense examination.</p>
@@ -136,6 +189,10 @@
   <section id="contact"><h2>Contact</h2><p>Guangyin Zhang</p><p>Department of Electrical and Computer Engineering<br>University of Pittsburgh</p><p>Email: <a href="mailto:zgyin7312@gmail.com">zgyin7312@gmail.com</a></p><p><a href="https://scholar.google.com/citations?hl=en&user=7sUTT1sAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> | <a href="https://www.linkedin.com/in/guangyin-zhang-1997a2289/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="https://github.com/geilouninjia" target="_blank" rel="noopener noreferrer">GitHub</a></p></section>
 </div>
 <footer>© 2026 Guangyin Zhang</footer>
+<div class="lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded research figure">
+  <button type="button" aria-label="Close image viewer">×</button>
+  <img src="" alt="">
+</div>
 <script>
   const themeToggle = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme');
@@ -175,6 +232,17 @@
   });
   updateThemeIcon();
   themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark-mode'); localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); updateThemeIcon(); });
+  const lightbox = document.getElementById('image-lightbox');
+  const lightboxImage = lightbox.querySelector('img');
+  const closeLightbox = () => { lightbox.hidden = true; lightboxImage.src = ''; };
+  document.querySelectorAll('.gallery-images button').forEach((button) => button.addEventListener('click', () => {
+    const image = button.querySelector('img');
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightbox.hidden = false;
+  }));
+  lightbox.addEventListener('click', (event) => { if (event.target === lightbox || event.target.tagName === 'BUTTON') closeLightbox(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
 </script>
 </body>
 </html>
