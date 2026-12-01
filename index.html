@@ -63,6 +63,11 @@
     .lightbox button { position:absolute; top:16px; right:20px; border:0; background:transparent; color:#fff; font-size:34px; cursor:pointer; }
     footer { text-align:center; padding:30px; color:var(--secondary-text); border-top:1px solid var(--border-color); }
     @media (max-width:700px) { header{padding:50px 20px;} header h1{font-size:34px;} nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} .gallery-grid{grid-template-columns:1fr;} .gallery-images img{height:120px;} }
+    .engagement { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 12px; }
+    .engagement button { font:inherit; padding:5px 13px; border:1px solid var(--border-color); border-radius:999px; color:var(--accent-color); background:var(--card-bg); cursor:pointer; }
+    .engagement button[aria-pressed="true"] { color:#e76a83; }
+    .engagement button:disabled { opacity:.6; cursor:default; }
+    .engagement-status { font-size:12px; margin:0 0 8px; }
   </style>
 </head>
 <body class="dark-mode">
@@ -188,7 +193,15 @@
   </section>
   <section id="contact"><h2>Contact</h2><p>Guangyin Zhang</p><p>Department of Electrical and Computer Engineering<br>University of Pittsburgh</p><p>Email: <a href="mailto:zgyin7312@gmail.com">zgyin7312@gmail.com</a></p><p><a href="https://scholar.google.com/citations?hl=en&user=7sUTT1sAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a> | <a href="https://www.linkedin.com/in/guangyin-zhang-1997a2289/" target="_blank" rel="noopener noreferrer">LinkedIn</a> | <a href="https://github.com/geilouninjia" target="_blank" rel="noopener noreferrer">GitHub</a></p></section>
 </div>
-<footer>© 2026 Guangyin Zhang</footer>
+<footer>
+  <div class="engagement">
+    <span>◉ <span id="view-count">—</span> Views</span>
+    <button type="button" id="like-button" aria-pressed="false" disabled>♡ Like · <span id="like-count">—</span></button>
+  </div>
+  <p class="engagement-status" id="engagement-status" role="status"></p>
+  © 2026 Guangyin Zhang
+</footer>
+<script src="assets/engagement.js" defer></script>
 <div class="lightbox" id="image-lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded research figure">
   <button type="button" aria-label="Close image viewer">×</button>
   <img src="" alt="">
