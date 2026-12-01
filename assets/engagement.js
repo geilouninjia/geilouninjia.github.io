@@ -1,6 +1,6 @@
 (() => {
-  // Set this to the deployed Worker URL (without a trailing slash).
-  const API = '';
+  const API = 'https://bkthkrdazkxulhcqhees.supabase.co/rest/v1/rpc/site_engagement';
+  const KEY = 'sb_publishable_nRxSJLbu9Oo6gdotavFGiA_fDzQTIMh';
   const views = document.getElementById('view-count');
   const count = document.getElementById('like-count');
   const button = document.getElementById('like-button');
@@ -9,8 +9,8 @@
   let id, liked = false;
   async function request(action, extra = {}) {
     const response = await fetch(API, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, id, ...extra }), cache: 'no-store'
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
+      body: JSON.stringify({ p_action: action, p_id: id, p_liked: extra.liked ?? null }), cache: 'no-store'
     });
     if (!response.ok) throw new Error('Counter request failed');
     const data = await response.json();
