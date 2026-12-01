@@ -9,7 +9,7 @@
     body.dark-mode { --bg-color:#081216; --text-color:#eef8f8; --secondary-text:#a9c0c2; --header-bg:rgba(10,25,30,.78); --card-bg:rgba(13,31,36,.76); --nav-bg:rgba(8,18,22,.86); --border-color:rgba(145,208,207,.19); --accent-color:#6fddd0; --button-hover:#173239; --grid-color:rgba(117,218,209,.065); --glow-a:rgba(42,153,155,.20); --glow-b:rgba(57,97,180,.15); }
     html { scroll-behavior:smooth; }
     body { font-family:Arial,Helvetica,sans-serif; margin:0; color:var(--text-color); background:radial-gradient(circle at 8% 2%,var(--glow-a),transparent 27rem),radial-gradient(circle at 91% 24%,var(--glow-b),transparent 29rem),linear-gradient(90deg,var(--grid-color) 1px,transparent 1px),linear-gradient(var(--grid-color) 1px,transparent 1px),var(--bg-color); background-size:auto,auto,42px 42px,42px 42px,auto; background-attachment:fixed; line-height:1.7; transition:background-color .3s ease,color .3s ease; }
-    header { background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); backdrop-filter:blur(12px); }
+    header { position:relative; background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); backdrop-filter:blur(12px); }
     header h1 { font-size:42px; margin:0 0 10px; }
     header p { font-size:18px; color:var(--secondary-text); }
     nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:1000; background:var(--nav-bg); backdrop-filter:blur(10px); }
@@ -63,12 +63,13 @@
     .lightbox button { position:absolute; top:16px; right:20px; border:0; background:transparent; color:#fff; font-size:34px; cursor:pointer; }
     footer { text-align:center; padding:30px; color:var(--secondary-text); border-top:1px solid var(--border-color); }
     @media (max-width:700px) { header{padding:50px 20px;} header h1{font-size:34px;} nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} .gallery-grid{grid-template-columns:1fr;} .gallery-images img{height:120px;} }
-    .engagement { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; margin:12px 0 16px; }
-    .engagement button { font:inherit; padding:5px 13px; border:1px solid var(--border-color); border-radius:999px; color:var(--accent-color); background:var(--card-bg); cursor:pointer; }
+    .engagement { position:absolute; top:14px; right:20px; display:flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin:0; font-size:12px; line-height:1.4; }
+    .engagement button { font:inherit; padding:3px 8px; border:1px solid var(--border-color); border-radius:999px; color:var(--accent-color); background:transparent; cursor:pointer; }
     .engagement button[aria-pressed="true"] { color:#e76a83; }
     .engagement button:disabled { opacity:.6; cursor:default; }
-    .engagement-status { font-size:12px; margin:0 0 8px; }
+    .engagement-status { position:absolute; top:40px; right:20px; font-size:11px; margin:0; }
     .engagement-status:empty { display:none; }
+      @media (max-width:700px) { .engagement { top:10px; right:12px; font-size:11px; gap:8px; } .engagement-status { top:34px; right:12px; } }
   </style>
 </head>
 <body class="dark-mode">
