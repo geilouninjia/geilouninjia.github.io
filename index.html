@@ -18,6 +18,8 @@
     nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:1000; background:var(--nav-bg); backdrop-filter:blur(10px); }
     nav a { margin:0 10px; padding:8px 4px; text-decoration:none; color:var(--text-color); font-weight:500; }
     nav a:hover,a:hover { color:var(--accent-color); text-decoration:underline; }
+    #news a, #contact a, .scholar-link { color:#a12662; }
+    body.dark-mode #news a, body.dark-mode #contact a, body.dark-mode .scholar-link { color:#ff9fc9; }
     #theme-toggle { margin-left:14px; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-color); border-radius:10px; background:transparent; color:var(--text-color); font-size:19px; cursor:pointer; }
     #theme-toggle:hover { background:var(--button-hover); transform:translateY(-1px); }
     .container { max-width:900px; margin:auto; padding:40px 20px; }
