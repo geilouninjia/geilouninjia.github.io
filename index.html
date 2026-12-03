@@ -12,7 +12,7 @@
     header { position:relative; background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); backdrop-filter:blur(12px); }
     header h1 { font-size:42px; margin:0; }
     .profile-heading { display:block; }
-    @media (min-width:1300px) { header { padding:90px 20px; min-height:360px; box-sizing:border-box; } header > p:not(.engagement-status) { max-width:calc(90% - 520px); margin-left:auto; margin-right:auto; } .profile-photo { position:absolute; right:5%; top:50%; transform:translateY(-50%); } }
+    @media (min-width:1300px) { header { padding:90px 20px; min-height:360px; box-sizing:border-box; } header > p:not(.engagement-status) { max-width:min(660px, calc(90% - 520px)); margin-left:auto; margin-right:auto; } .profile-photo { position:absolute; left:calc(50% + 360px); top:50%; transform:translateY(-50%); } }
     .profile-photo { width:240px; height:300px; object-fit:cover; object-position:center 25%; border-radius:18px; border:1px solid var(--border-color); box-shadow:0 12px 28px rgba(2,19,25,.2); }
     @media (max-width:1299px) { .profile-photo { display:block; width:150px; height:190px; margin:20px auto 0; } }
     header p { font-size:18px; color:var(--secondary-text); }
