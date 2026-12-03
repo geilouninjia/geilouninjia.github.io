@@ -10,7 +10,10 @@
     html { scroll-behavior:smooth; }
     body { font-family:Arial,Helvetica,sans-serif; margin:0; color:var(--text-color); background:radial-gradient(circle at 8% 2%,var(--glow-a),transparent 27rem),radial-gradient(circle at 91% 24%,var(--glow-b),transparent 29rem),linear-gradient(90deg,var(--grid-color) 1px,transparent 1px),linear-gradient(var(--grid-color) 1px,transparent 1px),var(--bg-color); background-size:auto,auto,42px 42px,42px 42px,auto; background-attachment:fixed; line-height:1.7; transition:background-color .3s ease,color .3s ease; }
     header { position:relative; background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); backdrop-filter:blur(12px); }
-    header h1 { font-size:42px; margin:0 0 10px; }
+    header h1 { font-size:42px; margin:0; }
+    .profile-heading { display:flex; align-items:center; justify-content:center; gap:36px; }
+    .profile-photo { width:160px; height:200px; object-fit:cover; object-position:center 25%; border-radius:18px; border:1px solid var(--border-color); box-shadow:0 12px 28px rgba(2,19,25,.2); }
+    @media (max-width:600px) { .profile-heading { flex-direction:column; gap:18px; } .profile-photo { width:130px; height:165px; } }
     header p { font-size:18px; color:var(--secondary-text); }
     nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:1000; background:var(--nav-bg); backdrop-filter:blur(10px); }
     nav a { margin:0 10px; padding:8px 4px; text-decoration:none; color:var(--text-color); font-weight:500; }
@@ -74,7 +77,7 @@
 </head>
 <body class="dark-mode">
 <header>
-  <h1>Guangyin Zhang</h1>
+  <div class="profile-heading"><h1>Guangyin Zhang</h1><img class="profile-photo" src="assets/gallery/personal1.jpg" alt="Guangyin Zhang at a soccer stadium"></div>
   <div class="engagement">
     <span>◉ <span id="view-count">—</span> Views</span>
     <button type="button" id="like-button" aria-pressed="false" disabled>♡ Like · <span id="like-count">—</span></button>
